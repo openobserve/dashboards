@@ -1,0 +1,14 @@
+# The collector can send the Falco JSON as a string in the shared logs stream.
+# Keep that column intact and add the fields the dashboard queries.
+if .k8s_namespace_name == "falco" && is_string(.body) {
+    payload, err = parse_json(.body)
+    if err == null && is_object(payload) {
+        fields = {}
+        for_each(flatten(object!(payload), separator: "_")) -> |key, value| {
+            column = "body_" + replace(downcase(key), r'[^a-z0-9_]', "_")
+            fields = set!(fields, [column], value)
+        }
+        . = merge(fields, object!(.))
+    }
+}
+.
