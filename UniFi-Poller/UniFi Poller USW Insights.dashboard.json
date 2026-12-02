@@ -69,7 +69,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {temp_area} {temp_type} C "
+                "promql_legend": "{name} {temp_area} {temp_type} C"
               }
             },
             {
@@ -291,7 +291,7 @@
           "id": "p6",
           "type": "line",
           "title": "Data Transfer",
-          "description": "Shows data transferred for selected switch ports.",
+          "description": "Data transferred for the selected switch ports.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -384,7 +384,7 @@
           "id": "p10",
           "type": "line",
           "title": "Data Transfer: Switch Port",
-          "description": "Shows data transfer rate per second for Switch $Port. TX on positive axis and RX on negative axis.",
+          "description": "Data transfer rate per second for the selected switch port. Tx is on the positive axis and Rx on the negative axis.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -413,7 +413,7 @@
                 }
               },
               "config": {
-                "promql_legend": " {port_id} ({port_name}) Rx"
+                "promql_legend": "{port_id} ({port_name}) Rx"
               }
             },
             {
@@ -434,7 +434,7 @@
                 }
               },
               "config": {
-                "promql_legend": " {port_id} ({port_name}) Tx"
+                "promql_legend": "{port_id} ({port_name}) Tx"
               }
             }
           ],
@@ -452,7 +452,7 @@
           "id": "p11",
           "type": "line",
           "title": "Multicast & Broadcast: Switch Port",
-          "description": "Shows broadcast and multicast packets per second for Switch $Port. TX on positive axis and RX on negative axis.",
+          "description": "Broadcast and multicast packets per second for the selected switch port. Tx is on the positive axis and Rx on the negative axis.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -562,7 +562,7 @@
           "id": "p12",
           "type": "line",
           "title": "Errors and Drops: Switch Port",
-          "description": "Shows errors and dropped packets for Switch $Port. RX on negative axis.",
+          "description": "Errors and dropped packets for the selected switch port. Rx is on the negative axis.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -672,7 +672,7 @@
           "id": "p13",
           "type": "line",
           "title": "Packets Per Second: Switch Port",
-          "description": "Shows packet counters for Switch $Port. TX on positive axis and RX on negative axis.",
+          "description": "Packets per second for the selected switch port. Tx is on the positive axis and Rx on the negative axis.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -740,7 +740,7 @@
           "id": "p1",
           "type": "table",
           "title": "Switch Details",
-          "description": "If you have access points and gateways they will also show up here because they have switch ports.",
+          "description": "Access points and gateways also appear here, because they have switch ports.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -829,7 +829,7 @@
           "id": "p7",
           "type": "table",
           "title": "All Port Information",
-          "description": "This panel displays lifetime totals and current data as of now.",
+          "description": "Lifetime totals and current values for each port.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -1065,7 +1065,7 @@
           "id": "p9",
           "type": "table",
           "title": "Switch Port Information",
-          "description": "These are total \"lifetime\" counters.",
+          "description": "These are lifetime totals.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",

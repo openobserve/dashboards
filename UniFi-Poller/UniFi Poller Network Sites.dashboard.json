@@ -34,7 +34,7 @@
             "i": 4
           },
           "htmlContent": null,
-          "markdownContent": "Each site contains 5 subsystems: wan, lan, wlan, www, vpn. Each subsystem contains data specific to that system.\nAll subsystems except vpn have data rate. VPN has data transfer.\nMost of the detail here is also on the other dashboards."
+          "markdownContent": "Each site contains 5 subsystems: WAN, LAN, WLAN, WWW and VPN. Each subsystem contains data specific to that subsystem.\nAll subsystems except VPN have a data rate. VPN has data transfer instead.\nMost of the detail here is also shown on the other dashboards."
         },
         {
           "id": "p5",
@@ -65,7 +65,7 @@
           "id": "p7",
           "type": "line",
           "title": "Item Counts",
-          "description": "These are counters, totals, but they don't change much so the graph does not show rate.",
+          "description": "These are counters and totals. They change slowly, so this graph does not show a rate.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -353,7 +353,7 @@
           "id": "p10",
           "type": "line",
           "title": "Data Transfer",
-          "description": "Shows data transfer for each subsystem on the site. RX is on the negative axis.",
+          "description": "Data transfer for each subsystem on the site. Rx is on the negative axis.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -421,7 +421,7 @@
           "id": "p11",
           "type": "line",
           "title": "Client Counts",
-          "description": "This graphs shows clients connected to the site.",
+          "description": "Clients connected to the site, by subsystem.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -552,7 +552,7 @@
           "id": "p12",
           "type": "line",
           "title": "VPN Users Data Rate",
-          "description": "This graphs shows clients connected to the site.",
+          "description": "Data rate for connected VPN users. Rx is on the negative axis.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -620,7 +620,7 @@
           "id": "p13",
           "type": "line",
           "title": "Data Transfer by Category",
-          "description": "This graph only works if DPI is enabled on the controller and DPI collection is enabled in UniFi Poller. Rx is on the negative axis.",
+          "description": "This graph needs DPI enabled on the controller and DPI collection enabled in UniFi Poller. Rx is on the negative axis.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",

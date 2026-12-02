@@ -34,13 +34,13 @@
             "i": 0
           },
           "htmlContent": null,
-          "markdownContent": "If this dashboard contains no data that means you need to enable DPI. It must be enabled on your UniFi controller AND in UniFi Poller. Two places! Please carefully check your [configurations](https://github.com/unifi-poller/unifi-poller/wiki/Configuration)."
+          "markdownContent": "If this dashboard shows no data, DPI is not enabled. Enable it on your UniFi controller and in UniFi Poller. See the [configuration guide](https://github.com/unifi-poller/unifi-poller/wiki/Configuration)."
         },
         {
           "id": "p2",
           "type": "pie",
           "title": "Total Traffic by Category",
-          "description": "Showing traffic by category.\nThis updates with the variables on the dashboard.",
+          "description": "Traffic by category. Updates with the dashboard filters.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -87,7 +87,7 @@
           "id": "p3",
           "type": "pie",
           "title": "Total Traffic by Application",
-          "description": "Showing traffic by application for selected clients. This updates with the variables on the dashboard.",
+          "description": "Traffic by application for the selected clients. Updates with the dashboard filters.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -134,7 +134,7 @@
           "id": "p4",
           "type": "line",
           "title": "Bytes Transferred per Category",
-          "description": "Bytes Transferred by Category. Receive is on the negative axis.",
+          "description": "Bytes transferred by category. Rx is on the negative axis.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -163,7 +163,7 @@
                 }
               },
               "config": {
-                "promql_legend": " {category} Rx"
+                "promql_legend": "{category} Rx"
               }
             },
             {
@@ -202,7 +202,7 @@
           "id": "p5",
           "type": "line",
           "title": "Packets Transferred per Category",
-          "description": "Packets Transferred by Category. Receive is on the negative axis.",
+          "description": "Packets transferred by category. Rx is on the negative axis.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -231,7 +231,7 @@
                 }
               },
               "config": {
-                "promql_legend": " {category} Rx"
+                "promql_legend": "{category} Rx"
               }
             },
             {
@@ -295,7 +295,7 @@
           "id": "p7",
           "type": "line",
           "title": "Receive Packets (per client)",
-          "description": "Receive Packets per Application for $Client",
+          "description": "Receive packets per application for the selected client",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -367,7 +367,7 @@
           "id": "p9",
           "type": "line",
           "title": "Transmit Bytes (per client)",
-          "description": "Transmit Bytes per Application for $Client",
+          "description": "Transmit bytes per application for the selected client",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -439,7 +439,7 @@
           "id": "p12",
           "type": "line",
           "title": "Transmit Packets (per client)",
-          "description": "Transmit Packets per Application for $Client",
+          "description": "Transmit packets per application for the selected client",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -511,7 +511,7 @@
           "id": "p15",
           "type": "line",
           "title": "Receive Bytes (per client)",
-          "description": "Receive Bytes per Application for $Client",
+          "description": "Receive bytes per application for the selected client",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -583,7 +583,7 @@
           "id": "p18",
           "type": "line",
           "title": "Receive Bytes (per category)",
-          "description": "Receive Bytes per Client / Application",
+          "description": "Receive bytes per client and application",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -630,7 +630,7 @@
           "id": "p19",
           "type": "line",
           "title": "Transmit Bytes (per category)",
-          "description": "Transmit Bytes per Client / Application",
+          "description": "Transmit bytes per client and application",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -677,7 +677,7 @@
           "id": "p20",
           "type": "line",
           "title": "Receive Packets (per category)",
-          "description": "Receive Packets per Client / Application",
+          "description": "Receive packets per client and application",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -724,7 +724,7 @@
           "id": "p21",
           "type": "line",
           "title": "Transmit Packets (per category)",
-          "description": "Transmit Packets per Client / Application",
+          "description": "Transmit packets per client and application",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -771,7 +771,7 @@
           "id": "p1",
           "type": "table",
           "title": "Totals Category",
-          "description": "This shows lifetime rx+tx total and totals accumulated during the selected time range. The filters at the top of this page control _all_ of the graphs, and in some cases control the visibility of graphs. ie. Adding more clients displays more graphs under the collapsed Clients rows.",
+          "description": "This shows lifetime Rx and Tx totals, and the totals for the selected time range. The filters at the top of this page control all of the graphs.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",

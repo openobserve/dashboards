@@ -15,7 +15,7 @@
           "id": "p2",
           "type": "pie",
           "title": "Clients / Channel",
-          "description": "Visualize wireless channel usage w/ wired client counts.",
+          "description": "Wireless channel usage, with wired client counts.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -83,7 +83,7 @@
           "id": "p3",
           "type": "pie",
           "title": "Clients / AP Radio",
-          "description": "Visualize how many clients are connected to which radios/APs.",
+          "description": "Clients connected to each radio and AP.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -130,7 +130,7 @@
           "id": "p4",
           "type": "pie",
           "title": "Client MAC OUI Breakdown",
-          "description": "This shows an OUI breakdown from Unifi's perspective. e = wired, w = wireless",
+          "description": "This shows an OUI breakdown from UniFi's perspective. e = wired, w = wireless",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -159,7 +159,7 @@
                 }
               },
               "config": {
-                "promql_legend": " w {oui}"
+                "promql_legend": "w {oui}"
               }
             },
             {
@@ -180,7 +180,7 @@
                 }
               },
               "config": {
-                "promql_legend": "e  {oui}"
+                "promql_legend": "e {oui}"
               }
             }
           ],
@@ -198,7 +198,7 @@
           "id": "p5",
           "type": "line",
           "title": "UAP Bandwidth / Wireless Devices",
-          "description": "Bandwidth usage per wireless devices as reported by the UAPs. Rx is on the negative axis. Does not include the device group in the panel below.",
+          "description": "Bandwidth per wireless device, as reported by the UAPs. Rx is on the negative axis. Does not include the device group panel.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -266,7 +266,7 @@
           "id": "p6",
           "type": "line",
           "title": "Switch Bandwidth / Wired Devices",
-          "description": "Wired TX / RX bytes per second (calculated in 30 second buckets). Rx is on the negative axis. Does not include the device group in the panel below or camera devices. Unaffected by the AP setting.",
+          "description": "Wired Tx and Rx bytes per second, calculated in 30-second buckets. Rx is on the negative axis. Does not include the device group or camera panels. Not affected by the AP setting.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -333,8 +333,8 @@
         {
           "id": "p7",
           "type": "line",
-          "title": "Client Bandwidth / Echos & FireTVs",
-          "description": "TX / RX bytes per second for one device group, matched by device name (the queries match names starting with amazon). Rx is on the negative axis. Edit the name match to match your devices. e = wired, w = wireless",
+          "title": "Client Bandwidth: Device Group",
+          "description": "Tx and Rx bytes per second for one device group, matched by device name. The queries match names starting with \"amazon\". Rx is on the negative axis. Edit the name match to fit your devices. e = wired, w = wireless",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -444,7 +444,7 @@
           "id": "p8",
           "type": "area-stacked",
           "title": "Client Bandwidth: Cameras",
-          "description": "Cameras TX / RX bytes per second. Rx is on the negative axis. This graph shows any device with the word \"camera\" in its name and has nothing to do with UniFi Protect/video products. e = wired, w = wireless",
+          "description": "Tx and Rx bytes per second for cameras. Rx is on the negative axis. This graph shows any device with \"camera\" in its name. It is not related to UniFi Protect or other video products. e = wired, w = wireless",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",

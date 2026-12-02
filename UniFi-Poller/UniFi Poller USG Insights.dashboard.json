@@ -129,7 +129,7 @@
           "id": "p13",
           "type": "line",
           "title": "WAN Throughput",
-          "description": "Spikes on this graph that are missing from the LAN graph indicate gateway-originated traffic, like a scheduled speed test. Rx is on the negative axis.",
+          "description": "Spikes here that do not come from your clients indicate gateway-originated traffic, such as a scheduled speed test. Rx is on the negative axis.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -378,7 +378,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {port}  Multicast Rx"
+                "promql_legend": "{name} {port} Multicast Rx"
               }
             },
             {
@@ -417,7 +417,7 @@
           "id": "p18",
           "type": "line",
           "title": "WAN Drops & Errors",
-          "description": "May show problems with your WAN interface. Rx on negative axis.",
+          "description": "Can show problems with the WAN interface. Rx is on the negative axis.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
