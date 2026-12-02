@@ -65,8 +65,8 @@ unpoller with `UP_UNIFI_DEFAULT_SAVE_DPI=true`. Without it, the DPI panels and t
   use the first value.
 - Grafana-only variables are replaced with fixed values: the query range is `5m`, and the identifier is always `name`
   (not `mac`).
-- Some panels query metrics that were not present in the OpenObserve metric streams when these dashboards were checked:
-  `unpoller_client_dpi_*` and `unpoller_site_dpi_*` (need DPI, see above). Those panels show no data until the metrics appear.
+- The Network Sites panel "Data Transfer by Category" queries `unpoller_site_dpi_*`, which was not present in the OpenObserve
+  metric streams when these dashboards were checked. That panel shows no data until the metric appears.
 - LAN and PoE panels were removed, because the `unpoller_device_lan_*` and `unpoller_device_port_poe_*` metrics were not
   present in the metric streams when these dashboards were checked.
 - These dashboards have not yet been imported into a running OpenObserve. Check each dashboard on import.

@@ -34,7 +34,7 @@
             "i": 4
           },
           "htmlContent": null,
-          "markdownContent": "Each site contains 5 subsystems: wan, lan, wlan, www, vpn. Each subsystem contains data specific to that system.\nAll subsystems except vpn have data rate. VPN has data transfer though.\nThere's not a ton of juicy info here, and most of it can be gleaned on other the dashboards.\nThe row below is purposely collapsed because some installationd have hundreds of sites.\nLoading them all at once is often not possible."
+          "markdownContent": "Each site contains 5 subsystems: wan, lan, wlan, www, vpn. Each subsystem contains data specific to that system.\nAll subsystems except vpn have data rate. VPN has data transfer.\nMost of the detail here is also on the other dashboards."
         },
         {
           "id": "p5",
