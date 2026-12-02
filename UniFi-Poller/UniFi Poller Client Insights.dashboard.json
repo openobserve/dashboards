@@ -198,7 +198,7 @@
           "id": "p5",
           "type": "line",
           "title": "UAP Bandwidth / Wireless Devices",
-          "description": "Bandwidth usage per wireless devices as reported by the UAPs. Rx is on the negative axis. Does not include amazon devices.",
+          "description": "Bandwidth usage per wireless devices as reported by the UAPs. Rx is on the negative axis. Does not include the device group in the panel below.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -266,7 +266,7 @@
           "id": "p6",
           "type": "line",
           "title": "Switch Bandwidth / Wired Devices",
-          "description": "Wired TX / RX bytes per second (calculated in 30 second buckets). Rx is on the negative axis. Does not include amazon and camera devices. Unaffected by the AP setting.",
+          "description": "Wired TX / RX bytes per second (calculated in 30 second buckets). Rx is on the negative axis. Does not include the device group in the panel below or camera devices. Unaffected by the AP setting.",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
@@ -334,7 +334,7 @@
           "id": "p7",
           "type": "line",
           "title": "Client Bandwidth / Echos & FireTVs",
-          "description": "Amazon device TX / RX bytes per second. Rx is on the negative axis. Amazon devices are shown separately. If your devices have different names, edit the query to match them. e = wired, w = wireless",
+          "description": "TX / RX bytes per second for one device group, matched by device name (the queries match names starting with amazon). Rx is on the negative axis. Edit the name match to match your devices. e = wired, w = wireless",
           "config": {
             "show_legends": true,
             "legends_position": "bottom",
