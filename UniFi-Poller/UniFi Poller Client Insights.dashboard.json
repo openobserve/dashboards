@@ -163,7 +163,7 @@
               }
             },
             {
-              "query": "count by (oui) (+unpoller_client_uptime_seconds{site_name=~\"$Site\", name=~\"$Wired\", sw_name=~\"$Switch\"})",
+              "query": "count by (oui) (unpoller_client_uptime_seconds{site_name=~\"$Site\", name=~\"$Wired\", sw_name=~\"$Switch\"})",
               "vrlFunctionQuery": "",
               "customQuery": true,
               "fields": {
@@ -227,7 +227,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac} Tx"
+                "promql_legend": "{name} Tx"
               }
             },
             {
@@ -248,7 +248,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac} Rx"
+                "promql_legend": "{name} Rx"
               }
             }
           ],
@@ -295,7 +295,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac} Tx"
+                "promql_legend": "{name} Tx"
               }
             },
             {
@@ -316,7 +316,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac} Rx"
+                "promql_legend": "{name} Rx"
               }
             }
           ],
@@ -363,7 +363,7 @@
                 }
               },
               "config": {
-                "promql_legend": "w {name} {mac} Tx"
+                "promql_legend": "w {name} Tx"
               }
             },
             {
@@ -384,7 +384,7 @@
                 }
               },
               "config": {
-                "promql_legend": "w {name} {mac} Rx"
+                "promql_legend": "w {name} Rx"
               }
             },
             {
@@ -405,7 +405,7 @@
                 }
               },
               "config": {
-                "promql_legend": "e {name} {mac} Tx"
+                "promql_legend": "e {name} Tx"
               }
             },
             {
@@ -426,7 +426,7 @@
                 }
               },
               "config": {
-                "promql_legend": "e {name} {mac} Rx"
+                "promql_legend": "e {name} Rx"
               }
             }
           ],
@@ -473,7 +473,7 @@
                 }
               },
               "config": {
-                "promql_legend": "w {name} {mac} Tx"
+                "promql_legend": "w {name} Tx"
               }
             },
             {
@@ -494,7 +494,7 @@
                 }
               },
               "config": {
-                "promql_legend": "w {name} {mac} Rx"
+                "promql_legend": "w {name} Rx"
               }
             },
             {
@@ -515,7 +515,7 @@
                 }
               },
               "config": {
-                "promql_legend": "e {name} {mac} Tx"
+                "promql_legend": "e {name} Tx"
               }
             },
             {
@@ -536,7 +536,7 @@
                 }
               },
               "config": {
-                "promql_legend": "e {name} {mac} Rx"
+                "promql_legend": "e {name} Rx"
               }
             }
           ],
@@ -583,7 +583,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac}"
+                "promql_legend": "{name}"
               }
             }
           ],
@@ -630,7 +630,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac}"
+                "promql_legend": "{name}"
               }
             }
           ],
@@ -677,7 +677,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac}"
+                "promql_legend": "{name}"
               }
             }
           ],
@@ -724,7 +724,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac}"
+                "promql_legend": "{name}"
               }
             }
           ],
@@ -771,7 +771,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac}"
+                "promql_legend": "{name}"
               }
             }
           ],
@@ -818,7 +818,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac}"
+                "promql_legend": "{name}"
               }
             }
           ],
@@ -865,7 +865,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac}"
+                "promql_legend": "{name}"
               }
             }
           ],
@@ -912,7 +912,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac}"
+                "promql_legend": "{name}"
               }
             }
           ],
@@ -959,7 +959,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac}"
+                "promql_legend": "{name}"
               }
             }
           ],
@@ -1006,7 +1006,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac}"
+                "promql_legend": "{name}"
               }
             }
           ],
@@ -1053,7 +1053,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac}"
+                "promql_legend": "{name}"
               }
             }
           ],
@@ -1100,7 +1100,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{name} {mac}"
+                "promql_legend": "{name}"
               }
             }
           ],
