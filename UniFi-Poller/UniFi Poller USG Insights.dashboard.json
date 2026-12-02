@@ -228,77 +228,9 @@
           "layout": {
             "x": 0,
             "y": 50,
-            "w": 96,
+            "w": 192,
             "h": 22,
             "i": 13
-          },
-          "htmlContent": null,
-          "markdownContent": null
-        },
-        {
-          "id": "p14",
-          "type": "line",
-          "title": "LAN Throughput",
-          "description": "Spikes on this graph that do not appear on the WAN graph indicate inter-VLAN-routing. Rx is on the negative axis.",
-          "config": {
-            "show_legends": true,
-            "legends_position": "bottom",
-            "unit": "bps",
-            "base_map": null,
-            "map_view": null,
-            "drilldown": []
-          },
-          "queryType": "promql",
-          "queries": [
-            {
-              "query": "rate(unpoller_device_lan_receive_bytes_total{site_name=~\"$Site\", name=~\"$Gateway\"}[5m])",
-              "vrlFunctionQuery": "",
-              "customQuery": true,
-              "fields": {
-                "stream": "unpoller_device_lan_receive_bytes_total",
-                "stream_type": "metrics",
-                "x": [],
-                "y": [],
-                "z": [],
-                "breakdown": [],
-                "filter": {
-                  "filterType": "group",
-                  "logicalOperator": "AND",
-                  "conditions": []
-                }
-              },
-              "config": {
-                "promql_legend": "{name} {port} Bytes Rx"
-              }
-            },
-            {
-              "query": "rate(unpoller_device_lan_transmit_bytes_total{site_name=~\"$Site\", name=~\"$Gateway\"}[5m])",
-              "vrlFunctionQuery": "",
-              "customQuery": true,
-              "fields": {
-                "stream": "unpoller_device_lan_transmit_bytes_total",
-                "stream_type": "metrics",
-                "x": [],
-                "y": [],
-                "z": [],
-                "breakdown": [],
-                "filter": {
-                  "filterType": "group",
-                  "logicalOperator": "AND",
-                  "conditions": []
-                }
-              },
-              "config": {
-                "promql_legend": "{name} {port} Bytes Tx"
-              }
-            }
-          ],
-          "layout": {
-            "x": 96,
-            "y": 50,
-            "w": 96,
-            "h": 22,
-            "i": 14
           },
           "htmlContent": null,
           "markdownContent": null
@@ -364,77 +296,9 @@
           "layout": {
             "x": 0,
             "y": 72,
-            "w": 96,
+            "w": 192,
             "h": 18,
             "i": 15
-          },
-          "htmlContent": null,
-          "markdownContent": null
-        },
-        {
-          "id": "p16",
-          "type": "line",
-          "title": "LAN Packets",
-          "description": "PPS on the LAN interface. Rx is on the negative axis.",
-          "config": {
-            "show_legends": true,
-            "legends_position": "bottom",
-            "unit": "numbers",
-            "base_map": null,
-            "map_view": null,
-            "drilldown": []
-          },
-          "queryType": "promql",
-          "queries": [
-            {
-              "query": "rate(unpoller_device_lan_receive_packets_total{site_name=~\"$Site\", name=~\"$Gateway\"}[5m])",
-              "vrlFunctionQuery": "",
-              "customQuery": true,
-              "fields": {
-                "stream": "unpoller_device_lan_receive_packets_total",
-                "stream_type": "metrics",
-                "x": [],
-                "y": [],
-                "z": [],
-                "breakdown": [],
-                "filter": {
-                  "filterType": "group",
-                  "logicalOperator": "AND",
-                  "conditions": []
-                }
-              },
-              "config": {
-                "promql_legend": "{name} {port} Packets Rx"
-              }
-            },
-            {
-              "query": "rate(unpoller_device_lan_transmit_packets_total{site_name=~\"$Site\", name=~\"$Gateway\"}[5m])",
-              "vrlFunctionQuery": "",
-              "customQuery": true,
-              "fields": {
-                "stream": "unpoller_device_lan_transmit_packets_total",
-                "stream_type": "metrics",
-                "x": [],
-                "y": [],
-                "z": [],
-                "breakdown": [],
-                "filter": {
-                  "filterType": "group",
-                  "logicalOperator": "AND",
-                  "conditions": []
-                }
-              },
-              "config": {
-                "promql_legend": "{name} {port} Packets Tx"
-              }
-            }
-          ],
-          "layout": {
-            "x": 96,
-            "y": 72,
-            "w": 96,
-            "h": 18,
-            "i": 16
           },
           "htmlContent": null,
           "markdownContent": null
@@ -652,56 +516,9 @@
           "layout": {
             "x": 0,
             "y": 106,
-            "w": 96,
+            "w": 192,
             "h": 18,
             "i": 18
-          },
-          "htmlContent": null,
-          "markdownContent": null
-        },
-        {
-          "id": "p19",
-          "type": "line",
-          "title": "LAN Drops",
-          "description": "",
-          "config": {
-            "show_legends": true,
-            "legends_position": "bottom",
-            "unit": "numbers",
-            "base_map": null,
-            "map_view": null,
-            "drilldown": []
-          },
-          "queryType": "promql",
-          "queries": [
-            {
-              "query": "rate(unpoller_device_lan_receive_dropped_total{site_name=~\"$Site\", name=~\"$Gateway\"}[5m])",
-              "vrlFunctionQuery": "",
-              "customQuery": true,
-              "fields": {
-                "stream": "unpoller_device_lan_receive_dropped_total",
-                "stream_type": "metrics",
-                "x": [],
-                "y": [],
-                "z": [],
-                "breakdown": [],
-                "filter": {
-                  "filterType": "group",
-                  "logicalOperator": "AND",
-                  "conditions": []
-                }
-              },
-              "config": {
-                "promql_legend": "{name} {port} Dropped Rx"
-              }
-            }
-          ],
-          "layout": {
-            "x": 96,
-            "y": 106,
-            "w": 96,
-            "h": 18,
-            "i": 19
           },
           "htmlContent": null,
           "markdownContent": null

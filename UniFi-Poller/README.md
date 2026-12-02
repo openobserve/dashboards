@@ -9,10 +9,10 @@ panels and metric names, adapted to OpenObserve.
 | Dashboard | Panels | Focus Area | Key Metrics |
 |-----------|--------|------------|-------------|
 | **UniFi Poller Client Insights** | 21 | Wireless and wired clients | Signal (RSSI and signal), rates, retries, roam count, satisfaction, connection quality |
-| **UniFi Poller Client DPI** | 22 | Traffic by application and category | Bytes and packets per client and per category (needs DPI, see below) |
+| **UniFi Poller Client DPI** | 19 | Traffic by application and category | Bytes and packets per client and per category (needs DPI, see below) |
 | **UniFi Poller Network Sites** | 14 | Site overview | Device counts by type, stations, uplink uptime, data transfer, VPN users |
-| **UniFi Poller USW Insights** | 17 | Switches and ports | Port traffic, errors and drops, PoE power, voltage and current, device health |
-| **UniFi Poller USG Insights** | 20 | Gateways | WAN and LAN throughput, packets, drops, speed tests, load average |
+| **UniFi Poller USW Insights** | 14 | Switches and ports | Port traffic, errors and drops, device health, port details |
+| **UniFi Poller USG Insights** | 17 | Gateways | WAN throughput, packets, multicast, drops and errors, speed tests, load average |
 | **UniFi Poller UAP Insights** | 26 | Access points | Radio channel utilization, VAP traffic, client signal and quality, CPU and memory |
 
 ## Features
@@ -20,7 +20,7 @@ panels and metric names, adapted to OpenObserve.
 - **Site, controller and device filters** at the top of every dashboard. The other filters follow from them.
 - **Per-client and per-category breakdowns** in the DPI dashboard.
 - **Radio and band views** (2.4 GHz and 5 GHz) in the access point dashboard.
-- **PoE power, voltage and current** per switch port.
+- **Tables last.** Device, access point and port tables sit below the charts.
 
 ## Prerequisites
 
@@ -65,10 +65,10 @@ unpoller with `UP_UNIFI_DEFAULT_SAVE_DPI=true`. Without it, the DPI panels and t
   use the first value.
 - Grafana-only variables are replaced with fixed values: the query range is `5m`, and the identifier is always `name`
   (not `mac`).
-- Some panels depend on the device types in your network. LAN and PoE panels stay empty on devices that don't report them.
 - Some panels query metrics that were not present in the OpenObserve metric streams when these dashboards were checked:
-  `unpoller_client_dpi_*` and `unpoller_site_dpi_*` (need DPI, see above), `unpoller_device_lan_*`, and
-  `unpoller_device_port_poe_*`. Those panels show no data until the metrics appear.
+  `unpoller_client_dpi_*` and `unpoller_site_dpi_*` (need DPI, see above). Those panels show no data until the metrics appear.
+- LAN and PoE panels were removed, because the `unpoller_device_lan_*` and `unpoller_device_port_poe_*` metrics were not
+  present in the metric streams when these dashboards were checked.
 - These dashboards have not yet been imported into a running OpenObserve. Check each dashboard on import.
 
 ## Credits
