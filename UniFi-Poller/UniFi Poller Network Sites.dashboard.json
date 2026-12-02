@@ -12,194 +12,6 @@
       "name": "Overview",
       "panels": [
         {
-          "id": "p0",
-          "type": "metric",
-          "title": "USW",
-          "description": "",
-          "config": {
-            "show_legends": true,
-            "legends_position": "bottom",
-            "unit": "numbers",
-            "base_map": null,
-            "map_view": null,
-            "drilldown": []
-          },
-          "queryType": "promql",
-          "queries": [
-            {
-              "query": "sum(unpoller_site_switches)",
-              "vrlFunctionQuery": "",
-              "customQuery": true,
-              "fields": {
-                "stream": "unpoller_site_switches",
-                "stream_type": "metrics",
-                "x": [],
-                "y": [],
-                "z": [],
-                "breakdown": [],
-                "filter": {
-                  "filterType": "group",
-                  "logicalOperator": "AND",
-                  "conditions": []
-                }
-              },
-              "config": {
-                "promql_legend": ""
-              }
-            }
-          ],
-          "layout": {
-            "x": 0,
-            "y": 0,
-            "w": 24,
-            "h": 8,
-            "i": 0
-          },
-          "htmlContent": null,
-          "markdownContent": null
-        },
-        {
-          "id": "p1",
-          "type": "metric",
-          "title": "UAP",
-          "description": "",
-          "config": {
-            "show_legends": true,
-            "legends_position": "bottom",
-            "unit": "numbers",
-            "base_map": null,
-            "map_view": null,
-            "drilldown": []
-          },
-          "queryType": "promql",
-          "queries": [
-            {
-              "query": "sum(unpoller_site_aps)",
-              "vrlFunctionQuery": "",
-              "customQuery": true,
-              "fields": {
-                "stream": "unpoller_site_aps",
-                "stream_type": "metrics",
-                "x": [],
-                "y": [],
-                "z": [],
-                "breakdown": [],
-                "filter": {
-                  "filterType": "group",
-                  "logicalOperator": "AND",
-                  "conditions": []
-                }
-              },
-              "config": {
-                "promql_legend": ""
-              }
-            }
-          ],
-          "layout": {
-            "x": 24,
-            "y": 0,
-            "w": 24,
-            "h": 8,
-            "i": 1
-          },
-          "htmlContent": null,
-          "markdownContent": null
-        },
-        {
-          "id": "p2",
-          "type": "metric",
-          "title": "USG",
-          "description": "",
-          "config": {
-            "show_legends": true,
-            "legends_position": "bottom",
-            "unit": "numbers",
-            "base_map": null,
-            "map_view": null,
-            "drilldown": []
-          },
-          "queryType": "promql",
-          "queries": [
-            {
-              "query": "sum(unpoller_site_gateways)",
-              "vrlFunctionQuery": "",
-              "customQuery": true,
-              "fields": {
-                "stream": "unpoller_site_gateways",
-                "stream_type": "metrics",
-                "x": [],
-                "y": [],
-                "z": [],
-                "breakdown": [],
-                "filter": {
-                  "filterType": "group",
-                  "logicalOperator": "AND",
-                  "conditions": []
-                }
-              },
-              "config": {
-                "promql_legend": ""
-              }
-            }
-          ],
-          "layout": {
-            "x": 48,
-            "y": 0,
-            "w": 24,
-            "h": 8,
-            "i": 2
-          },
-          "htmlContent": null,
-          "markdownContent": null
-        },
-        {
-          "id": "p3",
-          "type": "metric",
-          "title": "Stations",
-          "description": "",
-          "config": {
-            "show_legends": true,
-            "legends_position": "bottom",
-            "unit": "numbers",
-            "base_map": null,
-            "map_view": null,
-            "drilldown": []
-          },
-          "queryType": "promql",
-          "queries": [
-            {
-              "query": "sum(unpoller_site_stations)",
-              "vrlFunctionQuery": "",
-              "customQuery": true,
-              "fields": {
-                "stream": "unpoller_site_stations",
-                "stream_type": "metrics",
-                "x": [],
-                "y": [],
-                "z": [],
-                "breakdown": [],
-                "filter": {
-                  "filterType": "group",
-                  "logicalOperator": "AND",
-                  "conditions": []
-                }
-              },
-              "config": {
-                "promql_legend": ""
-              }
-            }
-          ],
-          "layout": {
-            "x": 72,
-            "y": 0,
-            "w": 24,
-            "h": 8,
-            "i": 3
-          },
-          "htmlContent": null,
-          "markdownContent": null
-        },
-        {
           "id": "p4",
           "type": "markdown",
           "title": "Information",
@@ -248,53 +60,6 @@
           },
           "htmlContent": null,
           "markdownContent": "### Site"
-        },
-        {
-          "id": "p6",
-          "type": "metric",
-          "title": "Uplink Uptime",
-          "description": "",
-          "config": {
-            "show_legends": true,
-            "legends_position": "bottom",
-            "unit": "numbers",
-            "base_map": null,
-            "map_view": null,
-            "drilldown": []
-          },
-          "queryType": "promql",
-          "queries": [
-            {
-              "query": "unpoller_site_uptime_seconds",
-              "vrlFunctionQuery": "",
-              "customQuery": true,
-              "fields": {
-                "stream": "unpoller_site_uptime_seconds",
-                "stream_type": "metrics",
-                "x": [],
-                "y": [],
-                "z": [],
-                "breakdown": [],
-                "filter": {
-                  "filterType": "group",
-                  "logicalOperator": "AND",
-                  "conditions": []
-                }
-              },
-              "config": {
-                "promql_legend": ""
-              }
-            }
-          ],
-          "layout": {
-            "x": 0,
-            "y": 10,
-            "w": 48,
-            "h": 6,
-            "i": 6
-          },
-          "htmlContent": null,
-          "markdownContent": null
         },
         {
           "id": "p7",
@@ -915,6 +680,241 @@
             "w": 192,
             "h": 34,
             "i": 13
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p0",
+          "type": "metric",
+          "title": "USW",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum(unpoller_site_switches)",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_switches",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 110,
+            "w": 24,
+            "h": 8,
+            "i": 0
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p1",
+          "type": "metric",
+          "title": "UAP",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum(unpoller_site_aps)",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_aps",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 24,
+            "y": 110,
+            "w": 24,
+            "h": 8,
+            "i": 1
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p2",
+          "type": "metric",
+          "title": "USG",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum(unpoller_site_gateways)",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_gateways",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 48,
+            "y": 110,
+            "w": 24,
+            "h": 8,
+            "i": 2
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p3",
+          "type": "metric",
+          "title": "Stations",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum(unpoller_site_stations)",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_stations",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 72,
+            "y": 110,
+            "w": 24,
+            "h": 8,
+            "i": 3
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p6",
+          "type": "metric",
+          "title": "Uplink Uptime",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "unpoller_site_uptime_seconds",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_uptime_seconds",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 118,
+            "w": 48,
+            "h": 6,
+            "i": 6
           },
           "htmlContent": null,
           "markdownContent": null
