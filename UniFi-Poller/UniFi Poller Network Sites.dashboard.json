@@ -1,0 +1,985 @@
+{
+  "version": 5,
+  "dashboardId": "unifi_poller_network_sites",
+  "title": "UniFi Poller Network Sites",
+  "description": "UniFi Poller Network Sites dashboard (grafana.com 11311), converted for OpenObserve. Reads the unpoller_* metric streams.",
+  "role": "",
+  "owner": "",
+  "created": "1970-01-01T00:00:00Z",
+  "tabs": [
+    {
+      "tabId": "overview",
+      "name": "Overview",
+      "panels": [
+        {
+          "id": "p0",
+          "type": "metric",
+          "title": "USW",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum(unpoller_site_switches)",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_switches",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "w": 24,
+            "h": 8,
+            "i": 0
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p1",
+          "type": "metric",
+          "title": "UAP",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum(unpoller_site_aps)",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_aps",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 24,
+            "y": 0,
+            "w": 24,
+            "h": 8,
+            "i": 1
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p2",
+          "type": "metric",
+          "title": "USG",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum(unpoller_site_gateways)",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_gateways",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 48,
+            "y": 0,
+            "w": 24,
+            "h": 8,
+            "i": 2
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p3",
+          "type": "metric",
+          "title": "Stations",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum(unpoller_site_stations)",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_stations",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 72,
+            "y": 0,
+            "w": 24,
+            "h": 8,
+            "i": 3
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p4",
+          "type": "markdown",
+          "title": "Information",
+          "description": "",
+          "config": {
+            "show_legends": false,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [],
+          "layout": {
+            "x": 96,
+            "y": 0,
+            "w": 96,
+            "h": 8,
+            "i": 4
+          },
+          "htmlContent": null,
+          "markdownContent": "Each site contains 5 subsystems: wan, lan, wlan, www, vpn. Each subsystem contains data specific to that system.\nAll subsystems except vpn have data rate. VPN has data transfer though.\nThere's not a ton of juicy info here, and most of it can be gleaned on other the dashboards.\nThe row below is purposely collapsed because some installationd have hundreds of sites.\nLoading them all at once is often not possible."
+        },
+        {
+          "id": "p5",
+          "type": "markdown",
+          "title": "Site",
+          "description": "",
+          "config": {
+            "show_legends": false,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [],
+          "layout": {
+            "x": 0,
+            "y": 8,
+            "w": 192,
+            "h": 2,
+            "i": 5
+          },
+          "htmlContent": null,
+          "markdownContent": "### Site"
+        },
+        {
+          "id": "p6",
+          "type": "metric",
+          "title": "Uplink Uptime",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "unpoller_site_uptime_seconds",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_uptime_seconds",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 10,
+            "w": 48,
+            "h": 6,
+            "i": 6
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p7",
+          "type": "line",
+          "title": "Item Counts",
+          "description": "These are counters, totals, but they don't change much so the graph does not show rate.",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "unpoller_site_iots{site_name=~\"$Site\",subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_iots",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} IoT"
+              }
+            },
+            {
+              "query": "unpoller_site_adopted{site_name=~\"$Site\",subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_adopted",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Adopted"
+              }
+            },
+            {
+              "query": "unpoller_site_disabled{site_name=~\"$Site\",subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_disabled",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Disabled"
+              }
+            },
+            {
+              "query": "unpoller_site_disconnected{site_name=~\"$Site\",subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_disconnected",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Disconnected"
+              }
+            },
+            {
+              "query": "unpoller_site_pending{site_name=~\"$Site\",subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_pending",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Pending"
+              }
+            },
+            {
+              "query": "unpoller_site_gateways{site_name=~\"$Site\",subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_gateways",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Gateways"
+              }
+            },
+            {
+              "query": "unpoller_site_switches{site_name=~\"$Site\",subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_switches",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Switches"
+              }
+            },
+            {
+              "query": "unpoller_site_intenet_drops_total{site_name=~\"$Site\",subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_intenet_drops_total",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Drops"
+              }
+            }
+          ],
+          "layout": {
+            "x": 48,
+            "y": 10,
+            "w": 144,
+            "h": 22,
+            "i": 7
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p8",
+          "type": "gauge",
+          "title": "Site Latency Seconds",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "unpoller_site_latency_seconds{site_name=~\"$Site\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_latency_seconds",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 16,
+            "w": 24,
+            "h": 16,
+            "i": 8
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p9",
+          "type": "gauge",
+          "title": "Site Speedtest Ping",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "unpoller_site_speedtest_ping{site_name=~\"$Site\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_speedtest_ping",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 24,
+            "y": 16,
+            "w": 24,
+            "h": 16,
+            "i": 9
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p10",
+          "type": "line",
+          "title": "Data Transfer",
+          "description": "Shows data transfer for each subsystem on the site. RX is on the negative axis.",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "bps",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "unpoller_site_transmit_rate_bytes{site_name=~\"$Site\", subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_transmit_rate_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Tx"
+              }
+            },
+            {
+              "query": "unpoller_site_receive_rate_bytes{site_name=~\"$Site\", subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_receive_rate_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Rx"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 32,
+            "w": 192,
+            "h": 16,
+            "i": 10
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p11",
+          "type": "line",
+          "title": "Client Counts",
+          "description": "This graphs shows clients connected to the site.",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "unpoller_site_users{site_name=~\"$Site\", subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_users",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Users"
+              }
+            },
+            {
+              "query": "unpoller_site_guests{site_name=~\"$Site\", subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_guests",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Guests"
+              }
+            },
+            {
+              "query": "unpoller_site_remote_user_active{site_name=~\"$Site\", subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_remote_user_active",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Active"
+              }
+            },
+            {
+              "query": "unpoller_site_remote_user_inactive{site_name=~\"$Site\", subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_remote_user_inactive",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Inactive"
+              }
+            },
+            {
+              "query": "unpoller_site_stations{site_name=~\"$Site\", subsystem=~\"$Subsystem\"}",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_stations",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{subsystem} Stations"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 48,
+            "w": 192,
+            "h": 14,
+            "i": 11
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p12",
+          "type": "line",
+          "title": "VPN Users Data Rate",
+          "description": "This graphs shows clients connected to the site.",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "bps",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "rate(unpoller_site_remote_user_transmit_bytes_total{site_name=~\"$Site\"}[5m])",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_remote_user_transmit_bytes_total",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "VPN Users Tx"
+              }
+            },
+            {
+              "query": "rate(unpoller_site_remote_user_receive_bytes_total{site_name=~\"$Site\"}[5m])",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_remote_user_receive_bytes_total",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "VPN Users Rx"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 62,
+            "w": 192,
+            "h": 14,
+            "i": 12
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p13",
+          "type": "line",
+          "title": "Data Transfer by Category",
+          "description": "This graph only works if DPI is enabled on the controller and DPI collection is enabled in UniFi Poller. Rx is on the negative axis.",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "bps",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum by (category) (rate(unpoller_site_dpi_receive_bytes{site_name=~\"$Site\"}[5m]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_dpi_receive_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{category} Rx"
+              }
+            },
+            {
+              "query": "sum by (category) (rate(unpoller_site_dpi_transmit_bytes{site_name=~\"$Site\"}[5m]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_site_dpi_transmit_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{category} Tx"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 76,
+            "w": 192,
+            "h": 34,
+            "i": 13
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "list": [
+      {
+        "type": "query_values",
+        "name": "Controller",
+        "label": "Controller",
+        "query_data": {
+          "stream_type": "metrics",
+          "stream": "unpoller_site_transmit_rate_bytes",
+          "field": "source",
+          "max_record_size": 100,
+          "filter": []
+        },
+        "value": "",
+        "options": [],
+        "multiSelect": true,
+        "hideOnDashboard": false,
+        "selectAllValueForMultiSelect": "all"
+      },
+      {
+        "type": "query_values",
+        "name": "Site",
+        "label": "Site",
+        "query_data": {
+          "stream_type": "metrics",
+          "stream": "unpoller_site_transmit_rate_bytes",
+          "field": "site_name",
+          "max_record_size": 100,
+          "filter": []
+        },
+        "value": "",
+        "options": [],
+        "multiSelect": false,
+        "hideOnDashboard": false,
+        "selectAllValueForMultiSelect": "all"
+      },
+      {
+        "type": "query_values",
+        "name": "Subsystem",
+        "label": "Subsystem",
+        "query_data": {
+          "stream_type": "metrics",
+          "stream": "unpoller_site_transmit_rate_bytes",
+          "field": "subsystem",
+          "max_record_size": 100,
+          "filter": []
+        },
+        "value": "",
+        "options": [],
+        "multiSelect": true,
+        "hideOnDashboard": false,
+        "selectAllValueForMultiSelect": "all"
+      }
+    ],
+    "showDynamicFilters": true
+  },
+  "defaultDatetimeDuration": {
+    "type": "relative",
+    "relativeTimePeriod": "1h"
+  }
+}
