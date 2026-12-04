@@ -1,0 +1,1002 @@
+{
+  "version": 5,
+  "dashboardId": "unifi_poller_client_dpi",
+  "title": "UniFi Poller Client DPI",
+  "description": "UniFi Poller Client DPI dashboard (grafana.com 11310), converted for OpenObserve. Reads the unpoller_* metric streams.",
+  "role": "",
+  "owner": "",
+  "created": "1970-01-01T00:00:00Z",
+  "tabs": [
+    {
+      "tabId": "overview",
+      "name": "Overview",
+      "panels": [
+        {
+          "id": "p0",
+          "type": "markdown",
+          "title": "Information",
+          "description": "",
+          "config": {
+            "show_legends": false,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [],
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "w": 192,
+            "h": 4,
+            "i": 0
+          },
+          "htmlContent": null,
+          "markdownContent": "If this dashboard shows no data, DPI is not enabled. Enable it on your UniFi controller and in UniFi Poller. See the [configuration guide](https://github.com/unifi-poller/unifi-poller/wiki/Configuration)."
+        },
+        {
+          "id": "p2",
+          "type": "pie",
+          "title": "Total Traffic by Category",
+          "description": "Traffic by category. Updates with the dashboard filters.",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum by (category) (increase(unpoller_client_dpi_receive_bytes{site_name=~\"$Site\", name=~\"$Client\", name!~\"TOTAL\", category=~\"$Category\"}[1h])+increase(unpoller_client_dpi_transmit_bytes{site_name=~\"$Site\", name=~\"$Client\", name!~\"TOTAL\", category=~\"$Category\"}[1h]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_receive_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{category}"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 48,
+            "w": 96,
+            "h": 24,
+            "i": 1
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p3",
+          "type": "pie",
+          "title": "Total Traffic by Application",
+          "description": "Traffic by application for the selected clients. Updates with the dashboard filters.",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": " sum by (category, application) (increase(unpoller_client_dpi_receive_bytes{site_name=~\"$Site\", name=~\"$Client\", name!~\"TOTAL\", category=~\"$Category\"}[1h])+increase(unpoller_client_dpi_transmit_bytes{site_name=~\"$Site\", name=~\"$Client\", name!~\"TOTAL\",  category=~\"$Category\"}[1h]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_receive_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{application} ({category})"
+              }
+            }
+          ],
+          "layout": {
+            "x": 96,
+            "y": 48,
+            "w": 96,
+            "h": 24,
+            "i": 2
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p4",
+          "type": "line",
+          "title": "Bytes Transferred per Category",
+          "description": "Bytes transferred by category. Rx is on the negative axis.",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "bps",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum by (category)(rate(unpoller_client_dpi_receive_bytes{site_name=~\"$Site\", name=~\"$Client\", name!~\"TOTAL\", category=~\"$Category\"}[5m]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_receive_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{category} Rx"
+              }
+            },
+            {
+              "query": "sum by (category)(rate(unpoller_client_dpi_transmit_bytes{site_name=~\"$Site\", name=~\"$Client\", name!~\"TOTAL\",  category=~\"$Category\"}[5m]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_transmit_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{category} Tx"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 72,
+            "w": 192,
+            "h": 34,
+            "i": 3
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p5",
+          "type": "line",
+          "title": "Packets Transferred per Category",
+          "description": "Packets transferred by category. Rx is on the negative axis.",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum by (category)(rate(unpoller_client_dpi_receive_packets{site_name=~\"$Site\", name=~\"$Client\", name!~\"TOTAL\", category=~\"$Category\"}[5m]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_receive_packets",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{category} Rx"
+              }
+            },
+            {
+              "query": "sum by (category)(rate(unpoller_client_dpi_transmit_packets{site_name=~\"$Site\", name=~\"$Client\", name!~\"TOTAL\", category=~\"$Category\"}[5m]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_transmit_packets",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{category} Tx"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 106,
+            "w": 192,
+            "h": 34,
+            "i": 4
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p6",
+          "type": "markdown",
+          "title": "Clients Rx Packets",
+          "description": "",
+          "config": {
+            "show_legends": false,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [],
+          "layout": {
+            "x": 0,
+            "y": 140,
+            "w": 192,
+            "h": 2,
+            "i": 5
+          },
+          "htmlContent": null,
+          "markdownContent": "### Clients Rx Packets"
+        },
+        {
+          "id": "p7",
+          "type": "line",
+          "title": "Receive Packets (per client)",
+          "description": "Receive packets per application for the selected client",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "rate(unpoller_client_dpi_receive_packets{site_name=~\"$Site\", name!~\"TOTAL\", name=~\"$Client\"}[5m])",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_receive_packets",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{application} ({category})"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 142,
+            "w": 192,
+            "h": 20,
+            "i": 6
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p8",
+          "type": "markdown",
+          "title": "Clients Tx Bytes",
+          "description": "",
+          "config": {
+            "show_legends": false,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [],
+          "layout": {
+            "x": 0,
+            "y": 162,
+            "w": 192,
+            "h": 2,
+            "i": 7
+          },
+          "htmlContent": null,
+          "markdownContent": "### Clients Tx Bytes"
+        },
+        {
+          "id": "p9",
+          "type": "line",
+          "title": "Transmit Bytes (per client)",
+          "description": "Transmit bytes per application for the selected client",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "bps",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "rate(unpoller_client_dpi_transmit_bytes{site_name=~\"$Site\", name!~\"TOTAL\", name=~\"$Client\"}[5m])",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_transmit_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{application} ({category})"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 164,
+            "w": 192,
+            "h": 20,
+            "i": 8
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p11",
+          "type": "markdown",
+          "title": "Clients Tx Packets",
+          "description": "",
+          "config": {
+            "show_legends": false,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [],
+          "layout": {
+            "x": 0,
+            "y": 184,
+            "w": 192,
+            "h": 2,
+            "i": 9
+          },
+          "htmlContent": null,
+          "markdownContent": "### Clients Tx Packets"
+        },
+        {
+          "id": "p12",
+          "type": "line",
+          "title": "Transmit Packets (per client)",
+          "description": "Transmit packets per application for the selected client",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "rate(unpoller_client_dpi_transmit_packets{site_name=~\"$Site\", name!~\"TOTAL\", name=~\"$Client\"}[5m])",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_transmit_packets",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{application} ({category})"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 186,
+            "w": 192,
+            "h": 20,
+            "i": 10
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p14",
+          "type": "markdown",
+          "title": "Clients Rx Bytes",
+          "description": "",
+          "config": {
+            "show_legends": false,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [],
+          "layout": {
+            "x": 0,
+            "y": 206,
+            "w": 192,
+            "h": 2,
+            "i": 11
+          },
+          "htmlContent": null,
+          "markdownContent": "### Clients Rx Bytes"
+        },
+        {
+          "id": "p15",
+          "type": "line",
+          "title": "Receive Bytes (per client)",
+          "description": "Receive bytes per application for the selected client",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "bps",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "rate(unpoller_client_dpi_receive_bytes{site_name=~\"$Site\", name!~\"TOTAL\", name=~\"$Client\"}[5m])",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_receive_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{application} ({category})"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 208,
+            "w": 192,
+            "h": 20,
+            "i": 12
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p17",
+          "type": "markdown",
+          "title": "Per category",
+          "description": "",
+          "config": {
+            "show_legends": false,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [],
+          "layout": {
+            "x": 0,
+            "y": 228,
+            "w": 192,
+            "h": 2,
+            "i": 13
+          },
+          "htmlContent": null,
+          "markdownContent": "### Per category"
+        },
+        {
+          "id": "p18",
+          "type": "line",
+          "title": "Receive Bytes (per category)",
+          "description": "Receive bytes per client and application",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "bps",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum by (name,application) (rate(unpoller_client_dpi_receive_bytes{site_name=~\"$Site\", name=~\"$Client\", name!~\"TOTAL\", category=~\"$Category\"}[5m]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_receive_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{name} ({application})"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 230,
+            "w": 192,
+            "h": 18,
+            "i": 14
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p19",
+          "type": "line",
+          "title": "Transmit Bytes (per category)",
+          "description": "Transmit bytes per client and application",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "bps",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum by (name,application) (rate(unpoller_client_dpi_transmit_bytes{site_name=~\"$Site\", name=~\"$Client\", name!~\"TOTAL\", category=~\"$Category\"}[5m]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_transmit_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{name} ({application})"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 248,
+            "w": 192,
+            "h": 18,
+            "i": 15
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p20",
+          "type": "line",
+          "title": "Receive Packets (per category)",
+          "description": "Receive packets per client and application",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum by (name,application) (rate(unpoller_client_dpi_receive_packets{site_name=~\"$Site\", name=~\"$Client\", name!~\"TOTAL\", category=~\"$Category\"}[5m]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_receive_packets",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{name} ({application})"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 266,
+            "w": 192,
+            "h": 18,
+            "i": 16
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p21",
+          "type": "line",
+          "title": "Transmit Packets (per category)",
+          "description": "Transmit packets per client and application",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum by (name,application) (rate(unpoller_client_dpi_transmit_packets{site_name=~\"$Site\", name=~\"$Client\", name!~\"TOTAL\", category=~\"$Category\"}[5m]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_transmit_packets",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": "{name} ({application})"
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 284,
+            "w": 192,
+            "h": 18,
+            "i": 17
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        },
+        {
+          "id": "p1",
+          "type": "table",
+          "title": "Totals Category",
+          "description": "This shows lifetime Rx and Tx totals, and the totals for the selected time range. The filters at the top of this page control all of the graphs.",
+          "config": {
+            "show_legends": true,
+            "legends_position": "bottom",
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "drilldown": []
+          },
+          "queryType": "promql",
+          "queries": [
+            {
+              "query": "sum by (site_name, category) (unpoller_client_dpi_receive_bytes{site_name=~\"$Site\", name=~\"$Client\", category=~\"$Category\"})",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_receive_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            },
+            {
+              "query": "sum by (site_name, category) (unpoller_client_dpi_transmit_bytes{site_name=~\"$Site\", name=~\"$Client\", category=~\"$Category\"})",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_transmit_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            },
+            {
+              "query": "sum by (site_name, category) (increase(unpoller_client_dpi_receive_bytes{site_name=~\"$Site\", name=~\"$Client\", category=~\"$Category\"}[1h]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_receive_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            },
+            {
+              "query": "sum by (site_name, category) (increase(unpoller_client_dpi_transmit_bytes{site_name=~\"$Site\", name=~\"$Client\", category=~\"$Category\"}[1h]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_transmit_bytes",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            },
+            {
+              "query": "sum by (site_name, category)  (increase(unpoller_client_dpi_receive_packets{site_name=~\"$Site\", name=~\"$Client\", category=~\"$Category\"}[1h]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_receive_packets",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            },
+            {
+              "query": "sum by (site_name, category)  (increase(unpoller_client_dpi_transmit_packets{site_name=~\"$Site\", name=~\"$Client\", category=~\"$Category\"}[1h]))",
+              "vrlFunctionQuery": "",
+              "customQuery": true,
+              "fields": {
+                "stream": "unpoller_client_dpi_transmit_packets",
+                "stream_type": "metrics",
+                "x": [],
+                "y": [],
+                "z": [],
+                "breakdown": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 302,
+            "w": 192,
+            "h": 44,
+            "i": 21
+          },
+          "htmlContent": null,
+          "markdownContent": null
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "list": [
+      {
+        "type": "query_values",
+        "name": "Controller",
+        "label": "Controller",
+        "query_data": {
+          "stream_type": "metrics",
+          "stream": "unpoller_device_info",
+          "field": "source",
+          "max_record_size": 100,
+          "filter": []
+        },
+        "value": "",
+        "options": [],
+        "multiSelect": true,
+        "hideOnDashboard": false,
+        "selectAllValueForMultiSelect": "all"
+      },
+      {
+        "type": "query_values",
+        "name": "Site",
+        "label": "Site",
+        "query_data": {
+          "stream_type": "metrics",
+          "stream": "unpoller_client_uptime_seconds",
+          "field": "site_name",
+          "max_record_size": 100,
+          "filter": []
+        },
+        "value": "",
+        "options": [],
+        "multiSelect": true,
+        "hideOnDashboard": false,
+        "selectAllValueForMultiSelect": "all"
+      },
+      {
+        "type": "query_values",
+        "name": "Client",
+        "label": "Client",
+        "query_data": {
+          "stream_type": "metrics",
+          "stream": "unpoller_client_dpi_transmit_bytes",
+          "field": "name",
+          "max_record_size": 100,
+          "filter": []
+        },
+        "value": "",
+        "options": [],
+        "multiSelect": true,
+        "hideOnDashboard": false,
+        "selectAllValueForMultiSelect": "all"
+      },
+      {
+        "type": "query_values",
+        "name": "Category",
+        "label": "Category",
+        "query_data": {
+          "stream_type": "metrics",
+          "stream": "unpoller_client_dpi_transmit_bytes",
+          "field": "category",
+          "max_record_size": 100,
+          "filter": []
+        },
+        "value": "",
+        "options": [],
+        "multiSelect": true,
+        "hideOnDashboard": false,
+        "selectAllValueForMultiSelect": "all"
+      }
+    ],
+    "showDynamicFilters": true
+  },
+  "defaultDatetimeDuration": {
+    "type": "relative",
+    "relativeTimePeriod": "1h"
+  }
+}
