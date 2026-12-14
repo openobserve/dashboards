@@ -7,9 +7,7 @@ includeObjectNames:
   - "org.apache.cassandra.metrics:type=Storage,name=Load"
   - "org.apache.cassandra.metrics:type=Storage,name=TotalHints"
   - "org.apache.cassandra.db:type=StorageService"
-includeObjectNameAttributes:
-  "org.apache.cassandra.db:type=StorageService":
-    - OperationMode
+  - "org.apache.cassandra.net:type=FailureDetector"
 rules:
   - pattern: 'org.apache.cassandra.metrics<type=Table, keyspace=([^,]+), scope=([^,]+), name=(Read|Write)Latency><>(50|99)thPercentile'
     name: cassandra_table_latency_seconds
@@ -38,3 +36,8 @@ rules:
     value: 1
     labels:
       mode: "$1"
+  - pattern: 'org.apache.cassandra.net<type=FailureDetector><>(Up|Down)EndpointCount'
+    name: cassandra_ring_members
+    type: GAUGE
+    labels:
+      state: "$1"

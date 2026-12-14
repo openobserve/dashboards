@@ -4,7 +4,7 @@
   "description": "Node health, storage pressure and table latency from Cassandra JMX metrics.",
   "role": "",
   "owner": "",
-  "created": "2024-01-01T00:00:00Z",
+  "created": "2026-12-14T00:00:00Z",
   "defaultDatetimeDuration": {
     "type": "relative",
     "relativeTimePeriod": "1h"
@@ -38,8 +38,8 @@
         {
           "id": "Reachability",
           "type": "line",
-          "title": "Scrape availability",
-          "description": "1 means Prometheus reached the exporter. 0 means the scrape failed.",
+          "title": "Ring members up and down",
+          "description": "Live and unreachable endpoint counts from each reporting node's failure detector.",
           "config": {
             "show_legends": true,
             "legends_position": null,
@@ -77,10 +77,10 @@
           "queryType": "promql",
           "queries": [
             {
-              "query": "up{job=\"cassandra\"}",
+              "query": "cassandra_ring_members{job=\"cassandra\"}",
               "customQuery": true,
               "fields": {
-                "stream": "up",
+                "stream": "cassandra_ring_members",
                 "stream_type": "metrics",
                 "x": [],
                 "y": [],
@@ -93,7 +93,7 @@
                 }
               },
               "config": {
-                "promql_legend": "{instance}",
+                "promql_legend": "{instance} {state}",
                 "layer_type": "scatter",
                 "weight_fixed": 1,
                 "limit": 0,
@@ -518,7 +518,7 @@
         {
           "id": "Read50",
           "type": "line",
-          "title": "Read latency ? p50 (ms)",
+          "title": "Read latency p50 (ms)",
           "description": "Node-local p50 read latency by keyspace and table, in milliseconds.",
           "config": {
             "show_legends": true,
@@ -597,7 +597,7 @@
         {
           "id": "Read99",
           "type": "line",
-          "title": "Read latency ? p99 (ms)",
+          "title": "Read latency p99 (ms)",
           "description": "Node-local p99 read latency by keyspace and table, in milliseconds.",
           "config": {
             "show_legends": true,
@@ -676,7 +676,7 @@
         {
           "id": "Write50",
           "type": "line",
-          "title": "Write latency ? p50 (ms)",
+          "title": "Write latency p50 (ms)",
           "description": "Node-local p50 write latency by keyspace and table, in milliseconds.",
           "config": {
             "show_legends": true,
@@ -755,7 +755,7 @@
         {
           "id": "Write99",
           "type": "line",
-          "title": "Write latency ? p99 (ms)",
+          "title": "Write latency p99 (ms)",
           "description": "Node-local p99 write latency by keyspace and table, in milliseconds.",
           "config": {
             "show_legends": true,
