@@ -1,0 +1,40 @@
+lowercaseOutputName: true
+includeObjectNames:
+  - "org.apache.cassandra.metrics:type=Table,keyspace=*,scope=*,name=ReadLatency"
+  - "org.apache.cassandra.metrics:type=Table,keyspace=*,scope=*,name=WriteLatency"
+  - "org.apache.cassandra.metrics:type=Compaction,name=PendingTasks"
+  - "org.apache.cassandra.metrics:type=DroppedMessage,scope=MUTATION,name=Dropped"
+  - "org.apache.cassandra.metrics:type=Storage,name=Load"
+  - "org.apache.cassandra.metrics:type=Storage,name=TotalHints"
+  - "org.apache.cassandra.db:type=StorageService"
+includeObjectNameAttributes:
+  "org.apache.cassandra.db:type=StorageService":
+    - OperationMode
+rules:
+  - pattern: 'org.apache.cassandra.metrics<type=Table, keyspace=([^,]+), scope=([^,]+), name=(Read|Write)Latency><>(50|99)thPercentile'
+    name: cassandra_table_latency_seconds
+    type: GAUGE
+    valueFactor: 0.000001
+    labels:
+      keyspace: "$1"
+      table: "$2"
+      operation: "$3"
+      quantile: "0.$4"
+  - pattern: 'org.apache.cassandra.metrics<type=Compaction, name=PendingTasks><>Value'
+    name: cassandra_pending_compactions
+    type: GAUGE
+  - pattern: 'org.apache.cassandra.metrics<type=DroppedMessage, scope=MUTATION, name=Dropped><>Count'
+    name: cassandra_dropped_mutations_total
+    type: COUNTER
+  - pattern: 'org.apache.cassandra.metrics<type=Storage, name=Load><>Count'
+    name: cassandra_storage_load_bytes
+    type: GAUGE
+  - pattern: 'org.apache.cassandra.metrics<type=Storage, name=TotalHints><>Count'
+    name: cassandra_hints_written_total
+    type: COUNTER
+  - pattern: 'org.apache.cassandra.db<type=StorageService><>OperationMode: (.+)'
+    name: cassandra_node_mode
+    type: GAUGE
+    value: 1
+    labels:
+      mode: "$1"
